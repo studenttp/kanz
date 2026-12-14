@@ -47,7 +47,7 @@
   function stopMusic(){clearInterval(musicTimer);musicTimer=null}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(prefs.music&&unlocked)startMusic()});
 
-  /* ---------- صوت التشجيع ---------- */
+  /* ---------- صوت التعزيز ---------- */
   let arVoice=null;
   function loadV(){try{arVoice=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang))||null}catch(e){}}
   if('speechSynthesis' in window){loadV();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',loadV)}
@@ -55,18 +55,17 @@
     if(document.getElementById('mic'))return; // القسم الشفوي يتكلّم بنفسه
     try{if(speechSynthesis.speaking)return;const u=new SpeechSynthesisUtterance(t);u.lang=arVoice?arVoice.lang:'ar-SA';if(arVoice)u.voice=arVoice;u.rate=1;u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const PRAISE=['أحسنت!','رائع!','ممتاز!','بطل!','عبقري!','استمر!','مذهل!'];
-  const CHEER=['لا بأس!','حاول مرة أخرى','ركّز، أنت تستطيع'];
+  const END_WIN=['أحسنت! لقد أنهيت المرحلة بنجاح','رائع! أنت بطل حقيقي','ممتاز! استمر في التقدّم','مذهل! أنت نجم جدول الضرب'];
+  const END_TRY=['لا بأس، حاول مرة أخرى، أنت تستطيع','كدت تنجح! جرّب مرة أخرى'];
 
-  /* ---------- اكتشاف الإجابات الصحيحة والخاطئة ---------- */
+  /* ---------- اكتشاف الإجابات الصحيحة والخاطئة (أصوات فقط دون كلام) ---------- */
   let lastInput=0,streak=0,batch=null;
   ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastInput=Date.now()},true));
   const ANS='.opt,.ob,.cell,.vcard,.ocard,.bcell,.mc,.mcard,.screen,.ast';
   function flush(){const b=batch;batch=null;if(!b)return;
-    if(b.bad){streak=0;SFX.oops();if(Math.random()<.3)speak(pick(CHEER));return}
+    if(b.bad){streak=0;SFX.oops();return}
     if(b.ok&&Date.now()-lastInput<900){streak++;SFX.coin();
-      if(streak===3||streak===5||streak===10||(streak>10&&streak%5===0)){SFX.streak();speak(streak===3?'ثلاثة على التوالي!':streak===5?'خمسة على التوالي! رائع!':'سلسلة مذهلة!')}
-      else if(Math.random()<.35)speak(pick(PRAISE))}}
+      if(streak===3||streak===5||streak===10||(streak>10&&streak%5===0))SFX.streak()}}
   const obs=new MutationObserver(list=>{for(const m of list){const el=m.target;if(!el.matches||!el.matches(ANS))continue;
       const old=m.oldValue||'',cl=el.className||'';
       const added=k=>new RegExp('\\b'+k+'\\b').test(cl)&&!new RegExp('\\b'+k+'\\b').test(old);
@@ -75,21 +74,27 @@
       if(isOk||isBad){batch=batch||{ok:false,bad:false};if(isOk)batch.ok=true;if(isBad)batch.bad=true;queueMicrotask(flush)}}});
   function startObs(){obs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})}
 
-  /* ---------- صوت النقر وظهور النتائج ---------- */
+  /* ---------- صوت النقر ---------- */
   document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.matches(ANS)||b.id==='sndM'||b.id==='sndV')return;SFX.tap()},true);
-  const winObs=new MutationObserver(()=>{const s=document.querySelector('.stars .on,.end .big');if(s&&!s.dataset.snd){s.dataset.snd=1;SFX.sparkle();streak=0}});
+
+  /* ---------- تعزيز صوتي عند نهاية المرحلة فقط ---------- */
+  const winObs=new MutationObserver(()=>{const s=document.querySelector('.stars,.end .big');if(!s||s.dataset.snd)return;s.dataset.snd=1;streak=0;
+    const win=s.matches('.stars')?!!s.querySelector('.on'):/🏆/.test(s.textContent);
+    if(win){SFX.sparkle();setTimeout(SFX.streak,250)}
+    if(document.getElementById('ol'))return; // نتيجة القسم الشفوي يتكلّم فيها الببغاء بنفسه
+    setTimeout(()=>speak(pick(win?END_WIN:END_TRY)),900)});
 
   /* ---------- أزرار التحكم ---------- */
   function ui(){const st=document.createElement('style');
     st.textContent='.sndbar{position:fixed;bottom:14px;left:14px;z-index:60;display:flex;gap:6px}.sndbar button{width:44px;height:44px;border-radius:50%;border:none;font-size:20px;cursor:pointer;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(0,0,0,.18)}.sndbar button.off{opacity:.45;filter:grayscale(1)}@media print{.sndbar{display:none}}';
     document.head.appendChild(st);
     const bar=document.createElement('div');bar.className='sndbar';
-    bar.innerHTML='<button id="sndM" title="الموسيقى">🎵</button><button id="sndV" title="صوت التشجيع">🗣️</button>';
+    bar.innerHTML='<button id="sndM" title="الموسيقى">🎵</button><button id="sndV" title="التعزيز الصوتي في نهاية المرحلة">🗣️</button>';
     document.body.appendChild(bar);
     const M=bar.querySelector('#sndM'),V=bar.querySelector('#sndV');
     const sync=()=>{M.classList.toggle('off',!prefs.music);V.classList.toggle('off',!prefs.voice)};sync();
     M.onclick=()=>{prefs.music=!prefs.music;savePrefs();sync();unlock();prefs.music?startMusic():stopMusic()};
-    V.onclick=()=>{prefs.voice=!prefs.voice;savePrefs();sync();if(prefs.voice){unlock();speak('صوت التشجيع يعمل')}}}
+    V.onclick=()=>{prefs.voice=!prefs.voice;savePrefs();sync();if(prefs.voice){unlock();speak('التعزيز الصوتي يعمل')}}}
 
   function init(){ui();startObs();winObs.observe(document.body,{subtree:true,childList:true})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
