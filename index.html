@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزيرة كنوز الضرب 🏝️</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0284c7;--sea2:#38bdf8;--sand:#fde68a;--coral:#fb7185;--palm:#22c55e;--ink:#1e3a5f;--gold:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Baloo Bhaijaan 2',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+background:linear-gradient(#bae6fd 0%,#7dd3fc 30%,#38bdf8 62%,#0ea5e9 100%) fixed}
+.sun{position:fixed;top:14px;left:14px;font-size:52px;z-index:0;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.waves{position:fixed;bottom:0;left:0;right:0;height:60px;z-index:0;opacity:.45;
+background:radial-gradient(circle at 25px -12px,transparent 28px,#0369a1 29px) repeat-x;background-size:50px 60px}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:16px 14px 80px}
+.card{background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 0 rgba(3,105,161,.25),0 14px 30px rgba(0,0,0,.12);margin-bottom:16px}
+.center{text-align:center}
+.hero{text-align:center;padding:16px 0 10px}
+.logo{font-size:84px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(32px,9vw,48px);color:#fff;text-shadow:0 4px 0 #0369a1,0 6px 14px rgba(0,0,0,.2);line-height:1.2}
+.tag{color:#fff;font-weight:700;font-size:18px;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.parrot{font-size:56px;display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px}
+.bubble{font-size:17px;background:#fef3c7;border:3px solid var(--gold);border-radius:18px;padding:8px 14px;font-weight:700;text-align:right;line-height:1.5}
+.inp{width:100%;font:inherit;font-size:22px;font-weight:700;padding:10px 16px;border:3px solid #bae6fd;border-radius:16px;text-align:center;margin:8px 0;outline:none;color:var(--ink)}
+.inp:focus{border-color:var(--sea)}
+.btn{border:none;font:inherit;font-weight:800;font-size:18px;padding:8px 20px;border-radius:16px;cursor:pointer;background:var(--sea);color:#fff;box-shadow:0 5px 0 #075985;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #075985}
+.btn.big{font-size:22px;padding:10px 26px}
+.btn.gold{background:var(--gold);box-shadow:0 5px 0 #b45309}
+.btn.wide{display:block;width:100%;margin-bottom:16px}
+.btn.ghost{background:#e0f2fe;color:var(--sea);box-shadow:0 5px 0 #bae6fd}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.warn{color:var(--coral);font-weight:800;min-height:1.4em}
+.sep{margin:12px 0 8px;font-weight:700;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font:inherit;font-weight:700;font-size:16px;border:3px solid #bae6fd;background:#f0f9ff;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink)}
+/* الشريط العلوي */
+.top{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.who{font-size:20px}
+.tot{font-weight:800;color:var(--gold);font-size:20px}
+.mini{font:inherit;font-size:14px;font-weight:700;border:none;background:#e0f2fe;color:var(--sea);border-radius:999px;padding:3px 12px;cursor:pointer}
+.top .mini{grid-column:1/-1;justify-self:start}
+.pbar{grid-column:1/-1;height:14px;background:#e0f2fe;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--palm),#a3e635);border-radius:99px}
+.ptxt{grid-column:1/-1;font-size:14px;font-weight:700;opacity:.75}
+/* الخريطة */
+.map{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 20px}
+.map::before{content:'';position:absolute;top:40px;bottom:60px;left:50%;border-left:6px dotted rgba(255,255,255,.85)}
+.node{position:relative;background:none;border:none;font:inherit;display:flex;flex-direction:column;align-items:center;cursor:pointer;transform:translateX(var(--x));color:#fff}
+.circ{position:relative;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;border:4px solid #fff;
+background:radial-gradient(circle at 35% 30%,#fef9c3,var(--sand) 60%,#f59e0b);box-shadow:0 6px 0 #b45309,0 10px 18px rgba(0,0,0,.2)}
+.node.done .circ{background:radial-gradient(circle at 35% 30%,#dcfce7,#86efac 60%,#16a34a);box-shadow:0 6px 0 #15803d,0 10px 18px rgba(0,0,0,.2)}
+.node.now .circ{animation:pulse 1.4s infinite}
+.node.lock{cursor:default}
+.node.lock .circ{background:#cbd5e1;box-shadow:0 6px 0 #94a3b8;font-size:30px}
+.node.final .circ{width:104px;height:104px;font-size:52px}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.num{position:absolute;top:-6px;right:-6px;background:var(--coral);color:#fff;font-size:15px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.nlabel{margin-top:6px;line-height:1.7;font-weight:800;font-size:16px;background:rgba(2,132,199,.9);padding:0 12px;border-radius:999px;white-space:nowrap}
+.node.lock .nlabel{background:rgba(100,116,139,.85)}
+.nst{font-size:15px;font-weight:800;background:rgba(255,255,255,.9);color:#b45309;border-radius:999px;padding:0 10px;margin-top:3px;line-height:1.6}
+.nst:empty{display:none}
+/* المقدمة والنتيجة */
+.bigic{font-size:80px;animation:bob 2.5s ease-in-out infinite}
+.stg{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:0 14px}
+h2{font-size:28px;margin:4px 0}
+.tables{font-size:22px;font-weight:800;color:var(--sea)}
+.gtype{background:#f0f9ff;border-radius:18px;padding:10px;margin:12px 0;font-size:20px;line-height:1.5}
+.gtype span{font-size:16px;opacity:.8}
+.rule{font-weight:700;color:#b45309;background:#fffbeb;border-radius:14px;padding:8px;line-height:1.5}
+.stars{font-size:54px;margin:6px 0}
+.stars span{display:inline-block;filter:grayscale(1);opacity:.25}
+.stars span.on{filter:none;opacity:1;animation:popin .5s both}
+@keyframes popin{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1)}}
+.hint{color:#b45309;font-weight:700}
+/* اللعب */
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px}
+.dots{display:flex;gap:5px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:#e2e8f0}
+.dots i.g{background:var(--palm)}
+.dots i.r{background:var(--coral)}
+.tbar{height:10px;background:#e0f2fe;border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--coral))}
+.q{font-size:clamp(40px,12vw,64px);font-weight:800;text-align:center;margin:10px 0;min-height:1.3em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ob{border:none;font:inherit;font-weight:800;font-size:clamp(28px,8vw,38px);padding:6px;border-radius:20px;color:#fff;cursor:pointer;transition:transform .1s}
+.opts .ob:nth-child(1){background:#fb7185;box-shadow:0 6px 0 #be123c}
+.opts .ob:nth-child(2){background:#14b8a6;box-shadow:0 6px 0 #0f766e}
+.opts .ob:nth-child(3){background:#f59e0b;box-shadow:0 6px 0 #b45309}
+.opts .ob:nth-child(4){background:#8b5cf6;box-shadow:0 6px 0 #6d28d9}
+.ob.ok{background:var(--palm)!important;box-shadow:0 6px 0 #15803d!important;transform:scale(1.04)}
+.ob.bad{background:#94a3b8!important;box-shadow:0 6px 0 #64748b!important;animation:shake .4s}
+.ob.dim{opacity:.4}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ob.yes{background:var(--palm);box-shadow:0 6px 0 #15803d}
+.ob.no{background:var(--coral);box-shadow:0 6px 0 #be123c}
+.fb{text-align:center;font-weight:800;font-size:19px;min-height:1.6em;margin-top:10px}
+.fb.g{color:#15803d}.fb.r{color:#be123c}
+.screen{border:4px solid var(--sea2);border-radius:18px;font-size:46px;font-weight:800;text-align:center;max-width:240px;margin:0 auto 12px;min-height:72px;background:#f0f9ff}
+.screen.bad{border-color:var(--coral);animation:shake .4s}
+.screen.ok{border-color:var(--palm);color:#15803d}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto;direction:ltr}
+.key{border:none;font:inherit;font-weight:800;font-size:30px;padding:2px 0;border-radius:16px;background:#e0f2fe;color:var(--ink);box-shadow:0 5px 0 #bae6fd;cursor:pointer}
+.key.fn{background:var(--sea);color:#fff;box-shadow:0 5px 0 #075985}
+.key:active{transform:translateY(3px)}
+.mstat{text-align:center;font-weight:800;font-size:18px;margin:10px 0}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{aspect-ratio:1;min-width:0;padding:0;border:none;font:inherit;font-weight:800;font-size:clamp(18px,5.5vw,28px);border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--sea2),var(--sea));color:#fff;box-shadow:0 5px 0 #075985}
+.mc .fr{display:none}
+.mc.flip .fr{display:block}
+.mc.flip .bk{display:none}
+.mc .bk{font-size:30px}
+.mc.kq.flip{background:#fef3c7;color:var(--ink);box-shadow:0 5px 0 #f59e0b}
+.mc.ka.flip{background:#fce7f3;color:var(--ink);box-shadow:0 5px 0 #fb7185}
+.mc.done{background:#dcfce7!important;box-shadow:0 5px 0 #22c55e!important;color:#15803d}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+footer{text-align:center;color:#fff;font-weight:700;margin-top:16px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.cf{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+/* القسم الشفوي */
+.btn.coral{background:var(--coral);box-shadow:0 5px 0 #be123c}
+.micbtn{width:120px;height:120px;border-radius:50%;border:none;font-size:56px;background:radial-gradient(circle at 35% 30%,#fda4af,var(--coral));box-shadow:0 8px 0 #be123c;cursor:pointer;display:block;margin:8px auto 4px}
+.micbtn.on{animation:pulse 1s infinite;background:radial-gradient(circle at 35% 30%,#bbf7d0,var(--palm));box-shadow:0 8px 0 #15803d,0 0 0 12px rgba(34,197,94,.25)}
+.micbtn.off{opacity:.4;cursor:default}
+.mlabel{text-align:center;font-weight:700;opacity:.85;min-height:1.5em}
+.heard{text-align:center;font-size:21px;font-weight:800;min-height:1.6em}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tbtn{border:none;font:inherit;border-radius:18px;padding:8px 4px;background:#f0f9ff;box-shadow:0 5px 0 #bae6fd;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.tbtn b{font-size:18px}.tbtn span{font-size:14px}
+.small{font-size:15px;opacity:.85}
+/* الشهادة */
+.cert{background:#fffbeb;border-radius:12px;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cin{position:relative;border:6px double #d97706;border-radius:10px;padding:20px 14px;text-align:center;background:radial-gradient(circle at 50% 0,#fef3c7,transparent 60%)}
+.cin::before,.cin::after{content:'🐚';position:absolute;top:8px;font-size:30px}
+.cin::before{right:12px}.cin::after{left:12px}
+.ribbon{font-size:64px;line-height:1.2}
+.ctitle{font-size:clamp(26px,7vw,40px);font-weight:800;color:#b45309}
+.csub{font-size:18px;margin-top:4px}
+.cname{font-size:clamp(32px,9vw,52px);font-weight:800;color:var(--sea);border-bottom:3px dashed #f59e0b;display:inline-block;padding:0 20px;margin:4px 0 10px}
+.ctext{font-size:18px;line-height:1.8}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:15px;gap:8px}
+.seal{font-size:12px;font-weight:800;background:#fde68a;border-radius:50%;width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px dashed #d97706;line-height:1.3}
+.seal b{font-size:30px}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff}
+  .waves,.sun,.noprint,footer{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .cert{box-shadow:none}
+  .cf{display:none!important}
+  .cin{min-height:180mm;display:flex;flex-direction:column;justify-content:center;padding:30px}
+  .ribbon{font-size:84px}.ctitle{font-size:46px}.csub{font-size:22px}.cname{font-size:64px}.ctext{font-size:23px}
+  .cfoot{font-size:18px;margin-top:30px;padding:0 30px}.seal{width:120px;height:120px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="sun">☀️</div>
+<div class="waves"></div>
+<div class="wrap">
+  <div id="app"></div>
+  <footer>إعداد: أ. مآثر الغنبوصية</footer>
+</div>
+
+<script>
+/* ============ أدوات ============ */
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kanz_darb_v1';
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){DB={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+let me=null,gid=0,timerId=null,keyHandler=null;
+const P=()=>DB[me];
+const alive=my=>my===gid;
+function stopTimer(){clearInterval(timerId);timerId=null}
+function begin(){stopTimer();keyHandler=null;try{speechSynthesis.cancel()}catch(e){}return ++gid}
+function app(h){$('app').innerHTML=h;window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(keyHandler)keyHandler(e)});
+
+/* ============ الأصوات ============ */
+let ac;
+function beep(f,d,type='sine',when=0,vol=.15){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sOk=()=>{beep(660,.12);beep(880,.18,'sine',.1)};
+const sBad=()=>beep(170,.28,'square',0,.1);
+const sWin=()=>[523,659,784,1046,1318].forEach((f,i)=>beep(f,.22,'triangle',i*.12));
+const sLose=()=>[400,330,260].forEach((f,i)=>beep(f,.25,'triangle',i*.15));
+function confetti(){const em=['⭐','🪙','💎','🐚','🌴','🎉'];
+  for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.textContent=pick(em);
+    s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*24)+'px';s.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),4300)}}
+
+/* ============ الحلبات ============ */
+const ALL=[0,1,2,3,4,5,6,7,8,9,10];
+const STAGES=[
+  {n:'شاطئ الصفر والواحد',t:[0,1],g:'quiz',ic:'🐚'},
+  {n:'خليج الاثنين',t:[2],g:'tf',ic:'🦀'},
+  {n:'كهف الثلاثة',t:[3],g:'match',ic:'🦇'},
+  {n:'غابة الأربعة',t:[4],g:'miss',ic:'🌴'},
+  {n:'شلال الخمسة',t:[5],g:'key',ic:'💧'},
+  {n:'بركان الستة',t:[6],g:'quiz',ic:'🌋'},
+  {n:'بحيرة السبعة',t:[7],g:'match',ic:'🐬'},
+  {n:'جبل الثمانية',t:[8],g:'miss',ic:'⛰️'},
+  {n:'مستنقع التسعة',t:[9],g:'key',ic:'🐊'},
+  {n:'قلعة العشرة',t:[10],g:'tf',ic:'🏰'},
+  {n:'جسر المراجعة',t:[0,1,2,3,4,5],g:'key',ic:'🌉'},
+  {n:'سفينة القراصنة',t:[6,7,8,9,10],g:'miss',ic:'🏴‍☠️'},
+  {n:'صندوق الكنز',t:ALL,g:'quiz',ic:'💰',final:true}
+];
+const GT={
+  quiz:{icon:'🎯',name:'سباق الإجابات',desc:'اختر الإجابة الصحيحة قبل أن ينفد الوقت'},
+  tf:{icon:'⚖️',name:'صح أم خطأ؟',desc:'احكم على كل معادلة: صحيحة أم خاطئة؟'},
+  match:{icon:'🃏',name:'بطاقات الذاكرة',desc:'اقلب البطاقات وطابق كل سؤال مع ناتجه'},
+  miss:{icon:'🔍',name:'العدد المختفي',desc:'اكتشف العدد الناقص في المعادلة'},
+  key:{icon:'⌨️',name:'لوحة الأرقام',desc:'اكتب الناتج بنفسك دون خيارات'}
+};
+const qN=s=>s.final?15:10;
+const passN=s=>s.final?10:7;
+const starsFor=(s,x)=>s.final?(x>=14?3:x>=12?2:x>=10?1:0):(x>=10?3:x>=8?2:x>=7?1:0);
+const sumStars=p=>(p.stars||[]).reduce((a,b)=>a+(b||0),0);
+const curIdx=p=>{let i=0;while(i<STAGES.length&&(p.stars[i]||0)>0)i++;return i};
+function tablesLabel(t){if(t.length===1)return `جدول ${ar(t[0])}`;if(t.length===2)return `جدولا ${ar(t[0])} و${ar(t[1])}`;return `الجداول من ${ar(t[0])} إلى ${ar(t[t.length-1])}`}
+
+/* ============ الأسئلة ============ */
+function makeDeck(s,N,noZero){const all=[];s.t.forEach(a=>{if(noZero&&a===0)return;for(let b=noZero?1:0;b<=10;b++)all.push([a,b])});
+  let d=[];while(d.length<N)d=d.concat(shuffle([...all]));
+  return d.slice(0,N).map(([a,b])=>Math.random()<.5?{a,b,ans:a*b}:{a:b,b:a,ans:a*b})}
+function options(ans,a,b){const s=new Set([ans]);
+  for(const x of shuffle([ans+a,ans-a,ans+b,ans-b,ans+1,ans-1,ans+10,ans-10,ans+2])){if(s.size>=4)break;if(x>=0)s.add(x)}
+  while(s.size<4)s.add(ans+rnd(2,15));return shuffle([...s])}
+function renderOpts(opts,correct,cb){const box=$('opts');box.innerHTML='';let lock=false;
+  opts.forEach(v=>{const b=document.createElement('button');b.className='ob';b.textContent=ar(v);b.dataset.v=v;
+    b.onclick=()=>{if(lock)return;lock=true;const ok=v===correct;
+      [...box.children].forEach(x=>{x.onclick=null;if(+x.dataset.v===correct)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});
+      if(!ok)b.classList.add('bad');ok?sOk():sBad();cb(ok)};
+    box.appendChild(b)})}
+function showCorrect(correct){[...$('opts').children].forEach(x=>{x.onclick=null;x.classList.add(+x.dataset.v===correct?'ok':'dim')})}
+function qTimer(my,limit,onOut){let left=limit;$('tb').style.width='100%';stopTimer();
+  timerId=setInterval(()=>{if(!alive(my))return stopTimer();left-=.1;$('tb').style.width=Math.max(0,left/limit*100)+'%';
+    if(left<=0){stopTimer();onOut()}},100)}
+function shell(i,inner,N){const s=STAGES[i];
+  app(`<div class="card"><div class="gtop"><button class="mini" id="quit">✖ خروج</button><b>${s.ic} ${s.n}</b><span>${ar(i+1)}/${ar(STAGES.length)}</span></div>
+  ${N?`<div class="dots" id="dots">${'<i></i>'.repeat(N)}</div>`:''}${inner}</div>`);
+  $('quit').onclick=showMap}
+const dot=(k,ok)=>{const d=$('dots');if(d&&d.children[k])d.children[k].className=ok?'g':'r'};
+function endQ(i,score,N){const s=STAGES[i];finishStage(i,starsFor(s,score),`أجبت صحيحًا عن ${ar(score)} من ${ar(N)}`)}
+
+/* ============ أنواع الألعاب ============ */
+// ١) سباق الإجابات
+function gQuiz(i){const my=begin(),s=STAGES[i],N=qN(s),deck=makeDeck(s,N),lim=s.final?7:10;let k=0,score=0;
+  shell(i,`<div class="tbar"><i id="tb"></i></div><div class="q" id="q"></div><div class="opts" id="opts"></div>`,N);
+  const next=()=>{if(k>=N)return endQ(i,score,N);const q=deck[k++];$('q').textContent=`${ar(q.a)} × ${ar(q.b)} = ؟`;let fired=false;
+    const fin=ok=>{if(fired||!alive(my))return;fired=true;stopTimer();dot(k-1,ok);if(ok)score++;setTimeout(()=>{if(alive(my))next()},ok?500:1300)};
+    renderOpts(options(q.ans,q.a,q.b),q.ans,fin);
+    qTimer(my,lim,()=>{showCorrect(q.ans);sBad();fin(false)})};
+  next()}
+
+// ٢) صح أم خطأ
+function gTF(i){const my=begin(),s=STAGES[i],N=qN(s),deck=makeDeck(s,N);let k=0,score=0,cur,lock=false;
+  shell(i,`<div class="q" id="q"></div><div class="tf"><button class="ob yes" id="yes">✔️ صح</button><button class="ob no" id="no">✖️ خطأ</button></div><p class="fb" id="fb"></p>`,N);
+  const next=()=>{if(k>=N)return endQ(i,score,N);const q=deck[k++],truth=Math.random()<.5;
+    const shown=truth?q.ans:pick([q.ans+q.a,q.ans-q.a,q.ans+q.b,q.ans-q.b,q.ans+1,q.ans-1].filter(x=>x>=0&&x!==q.ans));
+    cur={q,truth};$('q').textContent=`${ar(q.a)} × ${ar(q.b)} = ${ar(shown)}`;$('fb').textContent='';lock=false};
+  const answer=v=>{if(lock||!alive(my))return;lock=true;const ok=v===cur.truth;dot(k-1,ok);if(ok)score++;
+    ok?sOk():sBad();$('fb').className='fb '+(ok?'g':'r');
+    $('fb').textContent=ok?'أحسنت! 🎉':`الصحيح: ${ar(cur.q.a)} × ${ar(cur.q.b)} = ${ar(cur.q.ans)}`;
+    setTimeout(()=>{if(alive(my))next()},ok?600:1700)};
+  $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);next()}
+
+// ٣) العدد المختفي
+function gMiss(i){const my=begin(),s=STAGES[i],N=qN(s),deck=makeDeck(s,N,true);let k=0,score=0;
+  shell(i,`<p class="fb" style="margin:0">🔍 ما العدد المختفي؟</p><div class="q" id="q"></div><div class="opts" id="opts"></div>`,N);
+  const next=()=>{if(k>=N)return endQ(i,score,N);const q=deck[k++],first=Math.random()<.5,miss=first?q.a:q.b;
+    $('q').textContent=first?`؟ × ${ar(q.b)} = ${ar(q.ans)}`:`${ar(q.a)} × ؟ = ${ar(q.ans)}`;
+    const o=new Set([miss]);for(const x of shuffle([miss+1,miss-1,miss+2,miss-2,rnd(1,10),rnd(1,10)])){if(o.size>=4)break;if(x>=1&&x<=12)o.add(x)}
+    while(o.size<4)o.add(rnd(1,12));
+    renderOpts(shuffle([...o]),miss,ok=>{dot(k-1,ok);if(ok)score++;setTimeout(()=>{if(alive(my))next()},ok?500:1300)})};
+  next()}
+
+// ٤) لوحة الأرقام
+function gKey(i){const my=begin(),s=STAGES[i],N=qN(s),deck=makeDeck(s,N);let k=0,score=0,q,typed='',lock=false;
+  shell(i,`<div class="q" id="q"></div><div class="screen" id="scr"></div><div class="keys" id="keys"></div>`,N);
+  const scr=$('scr');
+  const show=()=>{scr.textContent=typed?ar(typed):'؟'};
+  const next=()=>{if(k>=N)return endQ(i,score,N);q=deck[k++];typed='';$('q').textContent=`${ar(q.a)} × ${ar(q.b)} =`;scr.className='screen';show();lock=false};
+  const check=force=>{const ans=String(q.ans);
+    if(typed===ans){lock=true;score++;dot(k-1,true);sOk();scr.classList.add('ok');setTimeout(()=>{if(alive(my))next()},450)}
+    else if(force||typed.length>=ans.length){lock=true;dot(k-1,false);sBad();scr.classList.add('bad');scr.textContent=ar(ans);
+      setTimeout(()=>{if(alive(my))next()},1400)}};
+  const press=c=>{if(!alive(my)||lock)return;beep(500,.04,'sine',0,.07);
+    if(c==='⌫'){typed=typed.slice(0,-1);show();return}
+    if(c==='✔'){if(typed)check(true);return}
+    if(typed.length>=3)return;typed+=c;show();check(false)};
+  ['1','2','3','4','5','6','7','8','9','⌫','0','✔'].forEach(c=>{const b=document.createElement('button');b.className='key'+(/\d/.test(c)?'':' fn');
+    b.textContent=/\d/.test(c)?ar(c):c;b.onclick=()=>press(c);$('keys').appendChild(b)});
+  keyHandler=e=>{if(!alive(my))return;if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter')press('✔')};
+  next()}
+
+// ٥) بطاقات الذاكرة
+function gMatch(i){const my=begin(),s=STAGES[i],pairs=[],used=new Set();let g=0;
+  while(pairs.length<6&&g++<500){const a=pick(s.t),b=rnd(0,10),p=a*b;if(!used.has(p)){used.add(p);pairs.push({a,b,p})}}
+  const P2=pairs.length;
+  const cards=shuffle(pairs.flatMap((x,j)=>{const sw=Math.random()<.5;return[{id:j,t:sw?`${ar(x.b)}×${ar(x.a)}`:`${ar(x.a)}×${ar(x.b)}`,k:'q'},{id:j,t:ar(x.p),k:'a'}]}));
+  shell(i,`<div class="mstat">🔄 المحاولات: <b id="mv">${ar(0)}</b> &nbsp;|&nbsp; ✅ <b id="fd">${ar(0)}</b> / ${ar(P2)}</div><div class="mem" id="mem"></div><p class="fb">اقلب بطاقتين: سؤال 🟡 وناتجه 🩷</p>`);
+  let open=[],found=0,moves=0,lock=false;
+  cards.forEach(c=>{const el=document.createElement('button');el.className='mc k'+c.k;
+    el.innerHTML=`<span class="bk">🏝️</span><span class="fr">${c.t}</span>`;
+    el.onclick=()=>{if(lock||!alive(my)||el.classList.contains('flip'))return;el.classList.add('flip');beep(520,.06);open.push([el,c]);
+      if(open.length<2)return;moves++;$('mv').textContent=ar(moves);
+      const[[e1,c1],[e2,c2]]=open;open=[];
+      if(c1.id===c2.id&&c1.k!==c2.k){e1.classList.add('done');e2.classList.add('done');found++;$('fd').textContent=ar(found);sOk();
+        if(found===P2)setTimeout(()=>{if(alive(my))finishStage(i,moves<=9?3:moves<=13?2:1,`طابقت كل البطاقات في ${ar(moves)} محاولة`)},700)}
+      else{lock=true;setTimeout(()=>{e1.classList.remove('flip');e2.classList.remove('flip');lock=false},900)}};
+    $('mem').appendChild(el)})}
+
+const PLAY={quiz:gQuiz,tf:gTF,miss:gMiss,key:gKey,match:gMatch};
+
+/* ============ القسم الشفوي: الجزيرة الناطقة ============ */
+const UNITS={صفر:0,واحد:1,واحده:1,وحده:1,احد:1,اثنين:2,اثنان:2,اثنتين:2,اثنتان:2,اتنين:2,ثنين:2,ثنتين:2,اثنا:2,اثني:2,ثلاث:3,ثلاثه:3,تلات:3,تلاته:3,اربع:4,اربعه:4,خمس:5,خمسه:5,ست:6,سته:6,سبع:7,سبعه:7,ثمان:8,ثماني:8,ثمانيه:8,تمان:8,تمانيه:8,ثمنيه:8,تسع:9,تسعه:9,عشر:10,عشره:10};
+const TENS={عشرين:20,عشرون:20,ثلاثين:30,ثلاثون:30,تلاتين:30,اربعين:40,اربعون:40,خمسين:50,خمسون:50,ستين:60,ستون:60,سبعين:70,سبعون:70,ثمانين:80,ثمانون:80,تمانين:80,تسعين:90,تسعون:90,ميه:100,مئه:100,مائه:100,مايه:100};
+const TEENS={حداش:11,احدعش:11,اطنعش:12,اثنعش:12,ثنعش:12,اتناش:12,ثلطعش:13,ثلاثطعش:13,تلتاش:13,اربعطعش:14,اربعتاش:14,ربعطعش:14,خمسطعش:15,خمستاش:15,سطعش:16,ستاش:16,سبعطعش:17,سبعتاش:17,ثمنطعش:18,تمنتاش:18,ثمانطعش:18,تسعطعش:19,تسعتاش:19};
+function normAr(t){return String(t).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\u0600-\u06FF0-9\s]/g,' ').trim()}
+function parseAr(raw){const t=normAr(raw);const dm=t.match(/\d+/g);if(dm)return +dm[dm.length-1];
+  const look=y=>y in TEENS?TEENS[y]:y in TENS?TENS[y]:y in UNITS?UNITS[y]:null;
+  const w=t.split(/\s+/).filter(Boolean);let groups=[],cur=null,last=null;
+  for(let i=0;i<w.length;i++){let x=w[i];if(x==='و')continue;
+    let v=look(x);if(v===null&&x.length>2&&x[0]==='و')v=look(x.slice(1));if(v===null&&x.startsWith('ال'))v=look(x.slice(2));
+    if(v===null){if(cur!==null){groups.push(cur);cur=null}continue}
+    if(cur!==null&&((last<20)===(v<20))){groups.push(cur);cur=null}
+    if(v>=1&&v<=9&&(w[i+1]==='عشر'||w[i+1]==='عشره')){v+=10;i++}
+    cur=(cur||0)+v;last=v}
+  if(cur!==null)groups.push(cur);return groups.length?groups[groups.length-1]:null}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let arVoice=null;
+function loadVoices(){try{const vs=speechSynthesis.getVoices();arVoice=vs.find(v=>/^ar/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(text,cb){let done=false;const fin=()=>{if(!done){done=true;cb&&cb()}};
+  if(!('speechSynthesis' in window)){fin();return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=arVoice?arVoice.lang:'ar-SA';if(arVoice)u.voice=arVoice;u.rate=.9;
+    u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,7000)}catch(e){fin()}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function listen(onRes,onErr){if(!SR){onErr('nosupport');return null}
+  const r=new SR();r.lang='ar-SA';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;let got=false;
+  r.onresult=e=>{got=true;onRes([...e.results[0]].map(x=>x.transcript))};
+  r.onerror=e=>{got=true;onErr(e.error)};
+  r.onend=()=>{if(!got)onErr('no-speech')};
+  try{r.start()}catch(e){onErr('start')}return r}
+const PRAISE=['أحسنت!','رائع!','ممتاز!','إجابة صحيحة!','بطل!'];
+const oralStars=x=>x>=10?3:x>=8?2:x>=7?1:0;
+const tName=t=>t==='all'?'كل الجداول':'جدول '+ar(t);
+
+function showOral(){begin();hush();const o=P().oral||{};
+  app(`<div class="card center"><div class="bigic">🦜🎤</div><h2>الجزيرة الناطقة</h2>
+  <p style="font-weight:700">يقرأ لك الببغاء السؤال بصوته، وأنت تجيب بصوتك!</p>
+  ${SR?'':'<p class="hint">⚠️ هذا المتصفح لا يدعم التعرّف على الصوت. افتح الموقع من Google Chrome لتجيب بصوتك، أو أجب باللمس.</p>'}
+  <div class="tgrid">${[...ALL,'all'].map(t=>`<button class="tbtn" data-t="${t}"><b>${t==='all'?'🌈 الكل':'جدول '+ar(t)}</b><span>${o[t]?'⭐'.repeat(o[t])+'☆'.repeat(3-o[t]):'☆☆☆'}</span></button>`).join('')}</div>
+  <p class="small">💡 قل الناتج فقط، مثل: «ستة وخمسون». وإذا لم يفهمك الببغاء مرتين تظهر لك الخيارات.</p>
+  <div class="row"><button class="btn ghost" id="mp">🗺️ الخريطة</button></div></div>`);
+  document.querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>gOral(b.dataset.t==='all'?'all':+b.dataset.t));
+  $('mp').onclick=showMap}
+
+function gOral(t){const my=begin(),N=10,deck=makeDeck({t:t==='all'?ALL:[t]},N);let k=0,score=0,q,tries=0,rec=null,busy=false;
+  app(`<div class="card"><div class="gtop"><button class="mini" id="quit">✖ خروج</button><b>🎤 ${tName(t)}</b><span></span></div>
+  <div class="dots" id="dots">${'<i></i>'.repeat(N)}</div>
+  <div class="q" id="q"></div><div class="heard" id="hd"></div>
+  <button class="micbtn" id="mic">🎤</button><div class="mlabel" id="ml"></div>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" id="rep">🔊 أعد السؤال</button></div>
+  <div class="opts" id="opts" style="margin-top:12px"></div></div>`);
+  $('quit').onclick=()=>{if(rec)try{rec.abort()}catch(e){}hush();showOral()};
+  const mic=$('mic'),ml=$('ml'),hd=$('hd');
+  const setMic=(st,msg)=>{mic.className='micbtn '+st;ml.textContent=msg};
+  const speakQ=()=>say(`كم يساوي ${q.a} في ${q.b}؟`);
+  const choices=msg=>{setMic('off',msg);renderOpts(options(q.ans,q.a,q.b),q.ans,ok=>judge(ok,null,true))};
+  const ask=()=>{if(!alive(my))return;if(k>=N)return endOral();q=deck[k++];tries=0;busy=false;$('opts').innerHTML='';hd.textContent='';
+    $('q').textContent=`${ar(q.a)} × ${ar(q.b)} = ؟`;
+    if(SR)setMic('','اضغط على الميكروفون وقل الإجابة');else choices('اختر الإجابة الصحيحة:');
+    speakQ()};
+  const judge=(ok,heard,silent)=>{busy=true;dot(k-1,ok);mic.className='micbtn off';
+    if(ok){score++;if(!silent)sOk();hd.innerHTML=`✅ ${ar(q.a)} × ${ar(q.b)} = ${ar(q.ans)}`;
+      say(pick(PRAISE),()=>setTimeout(()=>{if(alive(my))ask()},300))}
+    else{if(!silent)sBad();hd.innerHTML=`❌ ${heard!=null?'سمعتُ '+ar(heard)+' — ':''}الصحيح: ${ar(q.ans)}`;
+      say(`الإجابة الصحيحة ${q.ans}`,()=>setTimeout(()=>{if(alive(my))ask()},800))}};
+  const notHeard=(msg,txt)=>{tries++;hd.textContent=msg+(txt?` («${txt}»)`:'');
+    if(tries>=2){choices('لا بأس! اختر الإجابة الصحيحة:');say('اختر الإجابة الصحيحة')}
+    else{setMic('','حاول مرة أخرى، اضغط على الميكروفون');say('لم أفهم، حاول مرة أخرى')}};
+  mic.onclick=()=>{if(busy||!alive(my)||mic.classList.contains('off'))return;
+    if(rec){try{rec.stop()}catch(e){}return}
+    hush();setMic('on','أستمع إليك… 👂');
+    rec=listen(alts=>{rec=null;if(!alive(my))return;
+        const vals=alts.map(parseAr).filter(v=>v!==null);
+        if(!vals.length)return notHeard('🤔 لم أفهم الرقم',alts[0]);
+        judge(vals.includes(q.ans),vals[0])},
+      err=>{rec=null;if(!alive(my)||busy)return;
+        if(err==='not-allowed'||err==='service-not-allowed')choices('🎙️ اسمح للمتصفح باستخدام الميكروفون، أو اختر الإجابة:');
+        else if(err==='nosupport')choices('اختر الإجابة الصحيحة:');
+        else notHeard('🙉 لم أسمع صوتك')})};
+  $('rep').onclick=()=>{if(q&&!rec)speakQ()};
+  const endOral=()=>{begin();hush();const st=oralStars(score),p=P();p.oral=p.oral||{};if(st>(p.oral[t]||0))p.oral[t]=st;save();
+    app(`<div class="card center"><div class="bigic">${st?'🦜🏆':'🦜'}</div><h2>${st?'أحسنت يا متحدث الجزيرة!':'كدت تنجح!'}</h2>
+    <div class="stars">${[0,1,2].map(j=>`<span class="${j<st?'on':''}" style="animation-delay:${j*.3}s">⭐</span>`).join('')}</div>
+    <p style="font-size:19px;font-weight:700">أجبت صحيحًا عن ${ar(score)} من ${ar(N)} في ${tName(t)}</p>
+    <div class="row"><button class="btn big" id="rp">🔁 مرة أخرى</button><button class="btn ghost" id="ol">🎤 الجداول</button><button class="btn ghost" id="mp">🗺️ الخريطة</button></div></div>`);
+    $('rp').onclick=()=>gOral(t);$('ol').onclick=showOral;$('mp').onclick=showMap;
+    say(st?'أحسنت! لقد أنهيت التحدي':'حاول مرة أخرى، أنت تستطيع');if(st){sWin();confetti()}else sLose()};
+  ask()}
+
+/* ============ الشاشات ============ */
+function showWelcome(){begin();me=null;const names=Object.keys(DB);
+  app(`<div class="hero"><div class="logo">🏝️</div><h1>جزيرة كنوز الضرب</h1><p class="tag">مغامرة في جدول الضرب من ٠ إلى ١٠</p></div>
+  <div class="card center"><div class="parrot">🦜<span class="bubble">مرحبًا أيها المستكشف! اكتب اسمك لنبدأ الرحلة نحو الكنز</span></div>
+  <input id="nm" class="inp" maxlength="25" placeholder="اكتب اسمك هنا" autocomplete="off">
+  <button class="btn big" id="go">⛵ ابدأ الرحلة</button><p class="warn" id="warn"></p>
+  ${names.length?`<div class="sep">أو أكمل رحلتك السابقة:</div><div class="chips">${names.map(n=>`<button class="chip" data-n="${esc(n)}">🧭 ${esc(n)} · ${ar(sumStars(DB[n]))}⭐</button>`).join('')}</div>`:''}
+  </div>`);
+  const go=()=>{const v=$('nm').value.trim();if(!v){$('warn').textContent='اكتب اسمك أولًا ✍️';return}enter(v)};
+  $('go').onclick=go;$('nm').onkeydown=e=>{if(e.key==='Enter')go()};
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>enter(c.dataset.n))}
+function enter(n){if(!DB[n])DB[n]={stars:[],date:null};me=n;save();showMap()}
+
+function showMap(){begin();const p=P(),cur=curIdx(p),done=Math.min(cur,STAGES.length),all=cur>=STAGES.length;
+  const nodes=STAGES.map((s,i)=>{const st=p.stars[i]||0,state=st?'done':i===cur?'now':'lock';
+    return `<button class="node ${state} ${s.final?'final':''}" style="--x:${[0,80,0,-80][i%4]}px" ${state==='lock'?'disabled':`data-i="${i}"`}>
+      <span class="circ">${state==='lock'?'🔒':s.ic}<b class="num">${ar(i+1)}</b></span>
+      <span class="nlabel">${s.n}</span>
+      <span class="nst">${state==='done'?'⭐'.repeat(st)+'☆'.repeat(3-st):state==='now'?'📍 أنت هنا':''}</span></button>`}).join('');
+  app(`<div class="card top"><div class="who">🧭 <b>${esc(me)}</b></div><div class="tot">⭐ ${ar(sumStars(p))} / ${ar(STAGES.length*3)}</div>
+    <div class="pbar"><i style="width:${done/STAGES.length*100}%"></i></div>
+    <div class="ptxt">أتممت ${ar(done)} من ${ar(STAGES.length)} حلبة ${all?'🎉':''}</div>
+    <button class="mini" id="sw">🔄 تغيير المستكشف</button></div>
+    <button class="btn big coral wide" id="oral">🦜🎤 الجزيرة الناطقة (القسم الشفوي)</button>
+    ${all?`<button class="btn big gold wide" id="cert">🎓 استلم شهادتك!</button>`:''}
+    <div class="map">${nodes}</div>`);
+  $('sw').onclick=showWelcome;$('oral').onclick=showOral;if(all)$('cert').onclick=showCert;
+  document.querySelectorAll('.node[data-i]').forEach(b=>b.onclick=()=>showIntro(+b.dataset.i));
+  const n=document.querySelector('.node.now');if(n)setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'center'}),300)}
+
+function showIntro(i){begin();const s=STAGES[i],G=GT[s.g],best=P().stars[i]||0;
+  app(`<div class="card center"><div class="bigic">${s.ic}</div><span class="stg">الحلبة ${ar(i+1)}</span><h2>${s.n}</h2>
+  <div class="tables">${tablesLabel(s.t)}</div>
+  <div class="gtype">${G.icon} <b>${G.name}</b><br><span>${G.desc}</span></div>
+  <div class="rule">${s.g==='match'?'أكمل المطابقة بأقل عدد من المحاولات لتحصل على ٣ نجوم ⭐':`أجب صحيحًا عن ${ar(passN(s))} أسئلة على الأقل من ${ar(qN(s))} لتعبر الحلبة`}</div>
+  ${best?`<p style="margin-top:8px;font-weight:700">أفضل نتيجة لك: ${'⭐'.repeat(best)}</p>`:''}
+  <div class="row"><button class="btn big" id="play">🚀 ابدأ التحدي</button><button class="btn ghost" id="back">🗺️ الخريطة</button></div></div>`);
+  $('play').onclick=()=>PLAY[s.g](i);$('back').onclick=showMap}
+
+function finishStage(i,stars,line){begin();const p=P();
+  if(stars>(p.stars[i]||0))p.stars[i]=stars;
+  if(stars&&curIdx(p)>=STAGES.length&&!p.date)p.date=Date.now();
+  save();showResult(i,stars,line)}
+
+function showResult(i,stars,line){const s=STAGES[i],pass=stars>0,allDone=curIdx(P())>=STAGES.length,last=i===STAGES.length-1;
+  app(`<div class="card center"><div class="bigic">${pass?(last?'💰':'🏆'):'🦜'}</div>
+  <h2>${pass?(last?'وجدت الكنز الأكبر!':'عبرت الحلبة بنجاح!'):'كدت تنجح!'}</h2>
+  <div class="stars">${[0,1,2].map(j=>`<span class="${j<stars?'on':''}" style="animation-delay:${j*.3}s">⭐</span>`).join('')}</div>
+  <p style="font-size:19px;font-weight:700">${line}</p>
+  ${pass?'':`<p class="hint">تحتاج ${ar(passN(s))} إجابات صحيحة على الأقل… تدرّب وحاول مرة أخرى 💪</p>`}
+  <div class="row">
+    ${pass&&allDone?`<button class="btn big gold" id="ct">🎓 استلم شهادتك</button>`:''}
+    ${pass&&!last&&!allDone?`<button class="btn big" id="nx">➡️ الحلبة التالية</button>`:''}
+    <button class="btn ${pass?'ghost':'big'}" id="rp">🔁 ${pass?'حسّن نجومك':'أعد المحاولة'}</button>
+    <button class="btn ghost" id="mp">🗺️ الخريطة</button></div></div>`);
+  if($('ct'))$('ct').onclick=showCert;
+  if($('nx'))$('nx').onclick=()=>showIntro(curIdx(P()));
+  $('rp').onclick=()=>PLAY[s.g](i);$('mp').onclick=showMap;
+  if(pass){sWin();confetti()}else sLose()}
+
+function showCert(){begin();const p=P(),d=new Date(p.date||Date.now());
+  const ds=`${ar(d.getDate())} / ${ar(d.getMonth()+1)} / ${ar(d.getFullYear())}`;
+  app(`<div class="cert"><div class="cin">
+    <div class="ribbon">🏆</div>
+    <div class="ctitle">شهادة صائد كنوز الضرب</div>
+    <div class="csub">تُمنح هذه الشهادة بكل فخر إلى</div>
+    <div class="cname">${esc(me)}</div>
+    <div class="ctext">تقديرًا لإتمام جميع حلبات التحدي في <b>جدول الضرب من ٠ إلى ١٠</b> بنجاح وتميّز،<br>
+    وجمع <b>${ar(sumStars(p))}</b> نجمة من ${ar(STAGES.length*3)} ⭐ في رحلة جزيرة الكنوز
+    ${(()=>{const o=Object.values(p.oral||{}).reduce((a,b)=>a+b,0);return o?`<br>🎤 ونال <b>${ar(o)}</b> نجمة في الجزيرة الناطقة`:''})()}</div>
+    <div class="cfoot"><div>📅 التاريخ<br><b>${ds}</b></div>
+      <div class="seal"><b>🏝️</b>جزيرة<br>كنوز الضرب</div>
+      <div>✍️ إعداد<br><b>أ. مآثر الغنبوصية</b></div></div>
+  </div></div>
+  <div class="row noprint"><button class="btn big gold" id="pr">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" id="mp">🗺️ الخريطة</button></div>`);
+  $('pr').onclick=()=>window.print();$('mp').onclick=showMap;sWin();confetti()}
+
+showWelcome();
+</script>
+</body>
+</html>
